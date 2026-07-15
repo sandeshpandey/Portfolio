@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -81,6 +82,7 @@ export default function RootLayout({
             <Header />
             <main id="main">{children}</main>
             <Footer />
+            <Analytics />
           </MotionProvider>
         </ThemeProvider>
       </body>
