@@ -2,18 +2,17 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex min-h-[70vh] max-w-5xl flex-col items-start justify-center px-6 py-24">
-      <p className="font-mono text-sm font-medium tracking-wide text-accent">404</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+    <section className="site-container flex min-h-[70vh] flex-col items-start justify-center py-24">
+      <p className="font-mono text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-label)] text-accent">
+        404
+      </p>
+      <h1 className="mt-4 font-display text-[length:var(--text-display)] font-medium leading-[0.95] tracking-[var(--tracking-display)] text-foreground">
         Page not found
       </h1>
-      <p className="mt-4 max-w-md text-muted">
+      <p className="mt-6 max-w-md text-muted">
         The page you&apos;re looking for doesn&apos;t exist or has been moved.
       </p>
-      <Link
-        href="/"
-        className="mt-10 inline-flex h-11 items-center justify-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-90"
-      >
+      <Link href="/" className="btn-primary mt-10">
         Back to home
       </Link>
     </section>

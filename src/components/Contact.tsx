@@ -1,7 +1,9 @@
 "use client";
 
 import { personal } from "@/data/resume";
+import { ArrowIcon } from "./Icons";
 import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
 
 const secondaryLinks = [
   {
@@ -23,55 +25,55 @@ const secondaryLinks = [
 
 export function Contact() {
   return (
-    <section
-      id="contact"
-      className="scroll-mt-24 border-t border-border py-20 sm:py-24"
-    >
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="contact" className="section border-t border-border">
+      <div className="site-container">
         <Reveal>
-          <div className="rounded-3xl border border-border bg-card p-8 sm:p-10 md:p-12">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <p className="text-sm font-medium tracking-wide text-accent">
-                  Contact
-                </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                  Let&apos;s work together
-                </h2>
-                <p className="mt-3 max-w-xl text-muted">
-                  Open to freelance projects, full-time roles, and collaborations.
-                  Reach out and I&apos;ll get back to you soon.
-                </p>
-              </div>
-              <a
-                href={personal.resumePdf}
-                download
-                className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground transition-colors hover:border-foreground/30"
-              >
-                Download CV
-              </a>
-            </div>
-
-            <a
-              href={`mailto:${personal.email}`}
-              className="mt-10 flex flex-col rounded-2xl border border-border bg-background p-6 transition-colors hover:border-accent sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div>
-                <span className="text-xs font-medium uppercase tracking-wide text-muted">
-                  Email
-                </span>
-                <p className="mt-1 text-lg font-medium text-foreground sm:text-xl">
-                  {personal.email}
-                </p>
-              </div>
-              <span className="mt-4 text-sm font-medium text-accent sm:mt-0">
-                Send a message →
-              </span>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeading
+              index="05"
+              label="Contact"
+              title="Let's work together"
+              description="Open to freelance projects, full-time roles, and collaborations. Reach out and I'll get back to you soon."
+            />
+            <a href={personal.resumePdf} download className="btn-secondary shrink-0">
+              Download CV
             </a>
+          </div>
+        </Reveal>
 
-            <ul className="mt-4 grid gap-4 sm:grid-cols-3">
-              {secondaryLinks.map((link) => (
-                <li key={link.label}>
+        <Reveal delay={0.08}>
+          <a
+            href={`mailto:${personal.email}`}
+            className="group mt-14 flex items-end justify-between gap-6 border-y border-border py-8 sm:py-12"
+          >
+            <span className="min-w-0">
+              <span className="font-mono text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-label)] text-muted-2">
+                Email
+              </span>
+              <span className="mt-3 block font-display text-[clamp(1.5rem,4.2vw,3.25rem)] font-medium leading-tight tracking-[var(--tracking-tight)] text-foreground link-underline">
+                {personal.email}
+              </span>
+            </span>
+            <span className="mb-1 hidden shrink-0 items-center gap-2 text-sm text-muted sm:inline-flex">
+              Send a message
+              <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </a>
+        </Reveal>
+
+        <Reveal delay={0.12}>
+          <ul className="grid sm:grid-cols-3">
+            {secondaryLinks.map((link, index) => {
+              const isFirst = index === 0;
+              const isLast = index === secondaryLinks.length - 1;
+
+              return (
+                <li
+                  key={link.label}
+                  className={`border-b border-border last:border-b-0 sm:border-b-0 ${
+                    isLast ? "" : "sm:border-r sm:border-border"
+                  }`}
+                >
                   <a
                     href={link.href}
                     target={link.href.startsWith("http") ? "_blank" : undefined}
@@ -80,19 +82,19 @@ export function Contact() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="flex flex-col rounded-2xl border border-border bg-background p-5 transition-colors hover:border-foreground/20"
+                    className={`flex flex-col py-8 transition-colors duration-300 hover:text-accent ${
+                      isFirst ? "sm:pr-10" : isLast ? "sm:pl-10" : "sm:px-10"
+                    }`}
                   >
-                    <span className="text-xs font-medium uppercase tracking-wide text-muted">
+                    <span className="font-mono text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-label)] text-muted-2">
                       {link.label}
                     </span>
-                    <span className="mt-2 text-sm font-medium text-foreground">
-                      {link.value}
-                    </span>
+                    <span className="mt-2 text-sm text-foreground">{link.value}</span>
                   </a>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         </Reveal>
       </div>
     </section>

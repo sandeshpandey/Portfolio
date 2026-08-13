@@ -15,37 +15,37 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#fafafa",
+          background: "#0e1113",
           padding: "64px 72px",
-          fontFamily: "system-ui, sans-serif",
+          fontFamily: "Georgia, serif",
         }}
       >
         <div
           style={{
             display: "flex",
-            width: 64,
-            height: 8,
-            borderRadius: 4,
-            background: "#2563eb",
+            width: 56,
+            height: 2,
+            background: "#5ecdb5",
           }}
         />
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
             style={{
-              fontSize: 64,
-              fontWeight: 650,
-              color: "#111111",
-              letterSpacing: "-0.03em",
-              lineHeight: 1.1,
+              fontSize: 68,
+              fontWeight: 500,
+              color: "#f2f0ec",
+              letterSpacing: "-0.04em",
+              lineHeight: 1.05,
             }}
           >
             {personal.name}
           </div>
           <div
             style={{
-              fontSize: 28,
-              color: "#6b6b6b",
+              fontSize: 26,
+              color: "#9c9a94",
               letterSpacing: "-0.01em",
+              fontFamily: "system-ui, sans-serif",
             }}
           >
             {personal.title}
@@ -54,8 +54,11 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            fontSize: 20,
-            color: "#6b6b6b",
+            fontSize: 18,
+            color: "#6e6c68",
+            fontFamily: "ui-monospace, monospace",
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
           }}
         >
           sandeshpandey.dev

@@ -17,6 +17,8 @@ Open [http://localhost:3000](http://localhost:3000).
 - `npm run build` — production build
 - `npm start` — run production build
 - `npm run lint` — ESLint
+- `npm run test:install` — download Playwright Chromium (required once before tests)
+- `npm test` — run Playwright suite
 
 ## Content
 

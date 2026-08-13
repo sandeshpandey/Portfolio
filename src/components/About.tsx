@@ -2,55 +2,57 @@
 
 import { education, personal } from "@/data/resume";
 import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="scroll-mt-24 border-t border-border py-20 sm:py-24"
-    >
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="about" className="section border-t border-border">
+      <div className="site-container">
         <Reveal>
-          <p className="text-sm font-medium tracking-wide text-accent">About</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            A bit more about me
-          </h2>
+          <SectionHeading index="04" label="About" title="A bit more about me" />
         </Reveal>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr]">
+        <div className="mt-14 grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)] md:gap-20">
           <Reveal>
-            <p className="text-base leading-relaxed text-muted">
-              I&apos;m a frontend developer focused on React and React Native,
-              building polished web and mobile experiences for startups and product
-              teams. From healthcare and crypto to compliance platforms and
-              custom apps, I care about clean UI, solid architecture, and shipping
-              work that holds up in production.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              Known for problem-solving, effective teamwork, and a commitment to
-              quality — whether collaborating with international teams or owning
-              delivery end to end.
-            </p>
+            <div className="max-w-xl space-y-5 text-[length:var(--text-body)] leading-relaxed text-muted">
+              <p>
+                I&apos;m a frontend developer focused on React and React Native,
+                building polished web and mobile experiences for startups and product
+                teams. From healthcare and crypto to compliance platforms and
+                custom apps, I care about clean UI, solid architecture, and shipping
+                work that holds up in production.
+              </p>
+              <p>
+                Known for problem-solving, effective teamwork, and a commitment to
+                quality — whether collaborating with international teams or owning
+                delivery end to end.
+              </p>
+            </div>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <div className="rounded-2xl border border-border bg-card p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
-                Education
-              </h3>
-              <p className="mt-3 font-medium text-foreground">
-                {education.degree}
-              </p>
-              <p className="mt-1 text-sm text-muted">{education.school}</p>
-              <p className="mt-1 text-sm text-muted">{education.year}</p>
-
-              <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-muted">
-                Languages
-              </h3>
-              <p className="mt-3 text-sm text-muted">
-                {personal.spokenLanguages.join(" · ")}
-              </p>
-            </div>
+            <dl className="border-t border-border pt-8">
+              <div>
+                <dt className="font-mono text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-label)] text-muted-2">
+                  Education
+                </dt>
+                <dd className="mt-3">
+                  <p className="font-display text-lg tracking-tight text-foreground">
+                    {education.degree}
+                  </p>
+                  <p className="mt-1 text-sm text-muted">{education.school}</p>
+                  <p className="mt-1 font-mono text-sm text-muted-2">{education.year}</p>
+                </dd>
+              </div>
+              <div className="mt-10">
+                <dt className="font-mono text-[length:var(--text-xs)] uppercase tracking-[var(--tracking-label)] text-muted-2">
+                  Languages
+                </dt>
+                <dd className="mt-3 text-sm text-muted">
+                  {personal.spokenLanguages.join(" · ")}
+                </dd>
+              </div>
+            </dl>
           </Reveal>
         </div>
       </div>

@@ -1,41 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #111111;
-  --muted: #6b6b6b;
-  --border: #e5e5e5;
-  --card: #ffffff;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #eff6ff;
-}
+  --background: #0e1113;
+  --surface: #15191c;
+  --surface-2: #1c2226;
+  --foreground: #f2f0ec;
+  --muted: #9c9a94;
+  --muted-2: #84817c;
+  --border: rgba(242, 240, 236, 0.08);
+  --border-strong: rgba(242, 240, 236, 0.16);
+  --accent: #5ecdb5;
+  --accent-hover: #7ddcc8;
+  --accent-dim: rgba(94, 205, 181, 0.12);
+  --accent-ink: #0e1113;
 
-.dark {
-  --background: #0a0a0a;
-  --foreground: #f5f5f5;
-  --muted: #a3a3a3;
-  --border: #262626;
-  --card: #111111;
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-soft: #172554;
+  --text-display: clamp(3.25rem, 8.4vw, 6.75rem);
+  --text-h2: clamp(1.85rem, 3.2vw, 2.75rem);
+  --text-h3: clamp(1.15rem, 1.6vw, 1.4rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-xs: 0.75rem;
+
+  --tracking-display: -0.038em;
+  --tracking-tight: -0.024em;
+  --tracking-label: 0.14em;
+
+  --container: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(5rem, 10vw, 8.5rem);
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --shadow-soft: 0 24px 48px -24px rgba(0, 0, 0, 0.5);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
   --color-border: var(--border);
-  --color-card: var(--card);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --shadow-soft: var(--shadow-soft);
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
@@ -43,39 +69,116 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 ::selection {
   background: var(--accent);
-  color: white;
+  color: var(--accent-ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.hero-glow {
-  background:
-    radial-gradient(
-      ellipse 80% 50% at 20% 0%,
-      color-mix(in srgb, var(--accent) 8%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 60% 40% at 80% 10%,
-      color-mix(in srgb, var(--accent) 5%, transparent),
-      transparent 60%
-    );
+.site-container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-.dot-grid {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    color-mix(in srgb, var(--foreground) 8%, transparent) 1px,
-    transparent 0
+.section {
+  padding-block: var(--section-y);
+  scroll-margin-top: 5.5rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  padding-inline: 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--duration-base) var(--ease),
+    color var(--duration-base) var(--ease),
+    border-color var(--duration-base) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--foreground);
+}
+
+.btn-secondary:hover {
+  border-color: var(--foreground);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size var(--duration-base) var(--ease);
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(242, 240, 236, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 240, 236, 0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 20%, transparent 72%);
+}
+
+.hero-wash {
+  background: radial-gradient(
+    ellipse 65% 55% at 78% -10%,
+    rgba(94, 205, 181, 0.09),
+    transparent 62%
   );
-  background-size: 24px 24px;
+  animation: wash-drift 22s var(--ease) infinite alternate;
+}
+
+.cover-panel {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 110%, rgba(94, 205, 181, 0.14), transparent 58%),
+    linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+}
+
+@keyframes wash-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-3%, 4%, 0) scale(1.06);
+  }
 }
 
 @keyframes pulse-dot {
@@ -93,20 +196,20 @@ body {
 @keyframes pulse-ring {
   0% {
     transform: scale(1);
-    opacity: 0.5;
+    opacity: 0.45;
   }
   100% {
-    transform: scale(2.2);
+    transform: scale(2.1);
     opacity: 0;
   }
 }
 
 .animate-pulse-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
+  animation: pulse-dot 2.4s var(--ease) infinite;
 }
 
 .animate-pulse-ring {
-  animation: pulse-ring 2s ease-out infinite;
+  animation: pulse-ring 2.2s var(--ease) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -114,8 +217,14 @@ body {
     scroll-behavior: auto;
   }
 
+  .hero-wash,
   .animate-pulse-dot,
   .animate-pulse-ring {
     animation: none;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    transition: none;
   }
 }
